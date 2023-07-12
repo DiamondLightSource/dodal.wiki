@@ -7,7 +7,7 @@ Dodal is written with the philosophy that Ophyd devices should be assumed to be 
 
 This is in an effort to avoid duplication across facilities/beamlines. 
 
-## Device Standards
+## PV Suffixes
 
 In general devices should contain only the PV suffixes that are generic for any instance of the device e.g.
 
