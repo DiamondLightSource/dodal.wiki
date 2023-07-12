@@ -1,7 +1,7 @@
 ## Where to put devices
 
 Dodal is written with the philosophy that Ophyd devices should be assumed to be as generic as possible. I.e. you should think about where to place them in the following order:
-1) A device that could be used at any facility, e.g. a commercial product, should go in https://github.com/bluesky/ophyd-epics-devices
+1) A device that could be used at any facility, e.g. a generic `EpicsMotor` or a commercial product with a standard IOC, should go in https://github.com/bluesky/ophyd-epics-devices
 2) A device that may be on any beamline should go in the top level of the `devices` folder
 3) A device that is very specific to a particular beamline should go in the `devices/ixx` folder
 
