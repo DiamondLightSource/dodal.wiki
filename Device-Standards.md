@@ -1,3 +1,6 @@
+## Ophyd vs Ophyd-async
+Some devices have been written in `ophyd` for historic reasons. However, all new devices should be written in `ophyd-async` and if old `ophyd` devices are undergoing a large re-write they should also be considered for conversion to `ophyd-async`. 
+
 ## Where to put devices
 
 Dodal is written with the philosophy that Ophyd devices should be assumed to be as generic as possible. I.e. you should think about where to place them in the following order:
