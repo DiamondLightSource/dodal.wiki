@@ -31,3 +31,31 @@ device_instantiation(DCM, "dcm", "")
 ```
 
 This is so that a new device on say `-MO-DCM-02` can be easily created.
+
+## Use of signals
+Anything in a device that is expected to be set externally e.g. by a plan should be a signal, even if it does not connect to EPICS. If it does not connect to EPICS it should be a soft signal. 
+
+Whilst it would be possible to do:
+```python
+class MyDevice(Device):
+    def __init__(self):
+         self.param = "blah"
+
+my_device = MyDevice()
+def my_plan():
+    my_device.param = "new_value"
+```
+this has potential negative side effects:
+ * When the plan is simulated it will still set the parameter on the device
+ * There may be external things attached to the RE that are tracking messages e.g. metrics. A set like this would be lost
+
+Instead you should make a sort signal:
+```python
+class MyDevice(Device):
+    def __init__(self):
+         self.param = create_soft_signal(str, "", self.name)
+
+my_device = MyDevice()
+def my_plan():
+    yield from bps.mv(my_device.param, "new_value")
+```
