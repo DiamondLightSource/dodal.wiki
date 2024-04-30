@@ -59,3 +59,7 @@ my_device = MyDevice()
 def my_plan():
     yield from bps.mv(my_device.param, "new_value")
 ```
+
+## Ophyd Devices best practices
+
+Ophyd-async directory contains a [flowchart](https://blueskyproject.io/ophyd-async/main/how-to/choose-interfaces-for-devices.html) for a simplified decision tree about what interfaces should a given device implement.
